@@ -66,3 +66,33 @@ Depois de validar:
 4. Publique.
 
 > Dica: para demonstrar os dois cenários da atividade, mantenha primeiro a tag com All Pages para validar a primeira parte. Depois altere o acionador para a condição específica e valide o desafio.
+
+
+## Parte 2 — Rastrear clique no botão WhatsApp
+
+Esta versão adiciona um botão visível chamado **WhatsApp** nas duas páginas. Ele aponta para `#contato` para permitir o teste sem depender de um número real.
+
+### Acionador no GTM
+1. Em **Variáveis → Configurar**, habilite a variável integrada **Click Text**.
+2. Vá em **Acionadores → Novo**.
+3. Tipo: **Clique — Todos os elementos**.
+4. Escolha **Alguns cliques**.
+5. Condição: `Click Text` → `contém` → `WhatsApp`.
+6. Salve como `Clique - WhatsApp`.
+
+### Tag de evento GA4
+1. Em **Tags → Nova**, escolha **Google Analytics: evento do GA4**.
+2. Selecione a Google tag/ID de medição da sua propriedade GA4.
+3. Nome do evento: `clique_whatsapp`.
+4. Parâmetro do evento: nome `pagina`, valor `{{Page Path}}`.
+5. Acionamento: `Clique - WhatsApp`.
+6. Salve.
+
+### Teste e publicação
+1. Abra **Visualizar** no GTM e conecte ao site.
+2. Clique no botão WhatsApp.
+3. Confirme que o acionador e a tag `clique_whatsapp` dispararam no Tag Assistant.
+4. No GA4, abra **Administrador → DebugView** e confira o evento.
+5. Publique com a descrição `Aula 2 - rastreamento de clique no WhatsApp`.
+
+**Importante:** o ID de medição do GA4 tem formato `G-XXXXXXXXXX` e é diferente do ID do contêiner GTM (`GTM-...`).

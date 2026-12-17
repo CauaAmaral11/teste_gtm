@@ -75,3 +75,8 @@ footer { border-top:1px solid var(--line); padding:28px 0; color:var(--muted); f
   .stats { grid-template-columns:1fr; }
   .cta-band { align-items:flex-start; flex-direction:column; padding:26px; }
 }
+
+
+/* Botão para a atividade 2 de rastreamento de cliques */
+.whatsapp-button { background: #25D366; color: #082414; }
+.whatsapp-button:hover { background: #55e889; }
